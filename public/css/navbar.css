@@ -1,0 +1,93 @@
+:root {
+    /* Primary Color (New Theme: #78013f - Deep Maroon/Purple) */
+    --primary: #78013f;
+    --primary-light: #9a0250; /* A slightly lighter shade for hover/accents */
+    --primary-pale: #f2e6ed; /* Very light version for subtle backgrounds */
+    --primary-dark: #5c0130; /* Darker for active state */
+
+    --text-dark: #3a3b45; /* Dark grey for main text */
+    --text-secondary: #858796; /* Lighter grey for secondary text */
+    --text-light: #cccccc; /* Very light grey */
+    --bg-light: #f8f9fc; /* Light grey for overall background */
+    --card-bg: #ffffff; /* White for card backgrounds */
+    --border-light: #e3e6f0; /* Light border color */
+}
+
+.main-navbar {
+    background-color: var(--card-bg);
+    padding: 0.75rem 2rem;
+    box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.05);
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border-light);
+}
+
+.navbar-brand-custom {
+    display: flex;
+    align-items: center;
+    font-weight: 700;
+    font-size: 1.25rem;
+    color: var(--text-dark);
+    text-decoration: none;
+}
+
+.navbar-brand-icon {
+    background-color: var(--primary);
+    color: var(--card-bg);
+    width: 65px;
+    height: 38px;
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-right: 0.75rem;
+}
+
+.navbar-title-text {
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+}
+
+.user-profile-dropdown {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    color: var(--text-dark);
+}
+
+.user-avatar-circle {
+    background-color: var(--primary);
+    color: white;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+/* User Name (Admin) */
+.user-name {
+    font-weight: 600;
+    color: #1F2937; /* Darker text */
+    line-height: 1.2; /* Tighter line height for stacked text */
+    font-size: 0.9375rem; /* Slightly smaller than 1rem */
+}
+
+/* User Role (admin) - positioned under the name */
+.user-role {
+    font-weight: 400;
+    color: #6B7280; /* Lighter/grayish text */
+    line-height: 1.2;
+    font-size: 0.75rem; /* Smaller font size */
+}
+
+/* Ensure the arrow icon uses the correct color */
+.user-profile-dropdown svg {
+    color: #6B7280;
+}

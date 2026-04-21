@@ -1,0 +1,196 @@
+:root {
+    /* Primary Color (New Theme: #78013f - Deep Maroon/Purple) */
+    --primary: #78013f;
+    --primary-light: #9a0250; /* A slightly lighter shade for hover/accents */
+    --primary-pale: #f2e6ed; /* Very light version for subtle backgrounds */
+    --primary-dark: #5c0130; /* Darker for active state */
+    --primary-pale-bg: #f2e6ed; /* New: Very light background for tables/elements */
+    --accent-mauve: #B35D72; /* Lighter Harmony Accent */
+    --accent-orange-new: #D57C12; /* Vibrant Orange (For Alerts/Late) */
+    --accent-teal-new: #1A8C84; /* Teal Accent (For Info/On Leave) */
+
+    /* Secondary/Accent Colors from the sample UI, adjusted to complement primary */
+    --accent-green: #38c172; /* Success-like green */
+    --accent-orange: #f48a00; /* Warning-like orange */
+    --accent-red: #e74a3b; /* Danger-like red */
+    --accent-blue: #3281d1; /* Info-like blue */
+
+    --text-dark: #3a3b45; /* Dark grey for main text */
+    --text-secondary: #858796; /* Lighter grey for secondary text */
+    --text-light: #cccccc; /* Very light grey */
+    --bg-light: #f8f9fc; /* Light grey for overall background */
+    --card-bg: #ffffff; /* White for card backgrounds */
+    --border-light: #e3e6f0; /* Light border color */
+}
+
+.dashboard-header-text {
+    font-weight: 700;
+    color: var(--text-dark);
+}
+
+.main-content {
+    flex-grow: 1;
+    padding: 2rem;
+    overflow-y: auto;
+}
+
+.feature-view {
+    display: none;
+}
+
+.feature-view.active {
+    display: block;
+}
+
+/* Sidebar Navigation */
+.teacher-dashboard-wrapper {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Cards, Stats and Utility */
+.custom-card {
+    border: none;
+    border-radius: 0.75rem;
+    transition: transform 0.2s;
+}
+
+.custom-card:hover {
+    transform: translateY(-2px);
+}
+
+/* Stats Cards */
+.stats-card {
+    display: flex;
+    position: relative;
+    padding-bottom: 2.2rem;   /* Space for footer */
+    align-items: center;
+    justify-content: space-between;
+    background-color: var(--card-bg);
+    padding: 1.5rem;
+    border-radius: 0.8rem;
+    box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.05); /* Lighter shadow */
+    transition: all 0.3s ease-in-out;
+    height: 150px; /* Ensure cards in a row have equal height */
+}
+
+.stats-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.1) !important;
+}
+
+.stats-card-left {
+    display: flex;
+    flex-direction: column;
+}
+
+.stats-card-title {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    margin-bottom: 0.5rem;
+}
+
+.stats-card-value {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+}
+
+.stats-card-trend {
+    font-size: 0.8rem;
+    opacity: 0.8;
+    color: var(--primary);
+}
+
+.stats-card-trend.negative {
+    color: var(--accent-red); /* Keep red for negative/alert */
+}
+
+.stats-card-icon-wrapper {
+    background-color: var(--primary-pale); /* Light primary background for icons */
+    width: 60px;
+    height: 60px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0; /* Prevent icon from shrinking */
+}
+
+.stats-card-icon {
+    font-size: 2rem;
+    color: var(--primary); /* Primary color for icons */
+}
+
+/* Specific icon colors for each card to match sample UI */
+.stats-card.present .stats-card-icon-wrapper { background-color: var(--primary-pale); } /* Keeps primary light for 'Present' */
+.stats-card.present .stats-card-icon { color: var(--primary); }
+
+.stats-card.absent .stats-card-icon-wrapper { background-color:  rgba(244, 138, 0, 0.1); } /* Light red */
+.stats-card.absent .stats-card-icon { color: var(--accent-orange); }
+
+.stats-card.late .stats-card-icon-wrapper { background-color: rgba(50, 129, 209, 0.1); } /* Light orange */
+.stats-card.late .stats-card-icon { color: var(--accent-blue); }
+
+.stats-card.on-leave .stats-card-icon-wrapper { background-color: rgba(231, 74, 59, 0.1); } /* Light blue */
+.stats-card.on-leave .stats-card-icon { color: var(--accent-red); }
+
+
+/* Small screen fixes */
+@media(max-width: 768px) {
+    .stats-card {
+        height: 150px;
+        padding: 1.2rem;
+    }
+    .stats-card-value {
+        font-size: 1.8rem;
+    }
+    .stats-card-icon {
+        font-size: 2.4rem;
+    }
+}
+
+/* Quick Actions Button Styling - Use primary color for default button styling */
+.btn-primary {
+    background-color: var(--primary);
+    border-color: var(--primary);
+}
+
+.btn-primary:hover, .btn-primary:focus, .btn-primary:active {
+    background-color: var(--primary-dark) !important;
+    border-color: var(--primary-dark) !important;
+}
+
+.btn-outline-primary {
+    color: var(--primary);
+    border-color: var(--primary);
+    background-color: var(--primary-pale);
+}
+
+.btn-outline-primary:hover {
+    background-color: var(--primary);
+    color: white;
+}
+
+/* New: Table header background using the pale primary color */
+.text-primary-pale-bg th {
+    background-color: var(--primary-pale);
+    color: var(--primary-dark);
+    font-weight: 600;
+    border-bottom: 2px solid var(--primary-light);
+}
+
+/* Added for Action buttons */
+.btn-info {
+    background-color: var(--accent-blue);
+    border-color: var(--accent-blue);
+}
+.btn-info:hover {
+    background-color: #2a619c;
+    border-color: #2a619c;
+}
+
+

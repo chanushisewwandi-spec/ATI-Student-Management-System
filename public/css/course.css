@@ -1,0 +1,327 @@
+/* Course Dashboard Custom Styles */
+.card.full-width {
+    background: #fff;
+    border-radius: 8px;
+    padding: 25px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+}
+.table-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+.table-title {
+    color: #78013f;
+    margin: 0;
+    font-weight: 700;
+    font-size: 1.5rem;
+}
+.btn-add-new {
+    background-color: #78013f;
+    color: white !important;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+.btn-add-new:hover {
+    background-color: #a40256;
+    transform: translateY(-2px);
+}
+
+/* Search & Filter Section */
+.filter-section {
+    background: #fdfdfd;
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 10px;
+    border: 1px solid #eee;
+}
+.filter-form {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+.search-box {
+    flex: 1;
+    position: relative;
+    min-width: 250px;
+}
+.search-box i {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #aaa;
+}
+.search-box input {
+    width: 100%;
+    padding: 10px 15px 10px 40px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    outline: none;
+    transition: 0.3s;
+}
+.search-box input:focus {
+    border-color: #78013f;
+    box-shadow: 0 0 5px rgba(120, 1, 63, 0.1);
+}
+.filter-controls {
+    display: flex;
+    gap: 10px;
+}
+.btn-filter {
+    background: #78013f;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+}
+.btn-reset {
+    background: #f8f9fa;
+    color: #333;
+    border: 1px solid #ddd;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    text-decoration: none;
+}
+
+/* Course Card Grid */
+.course-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 25px;
+    padding: 10px 0;
+}
+.course-card {
+    background: #fff;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    padding: 24px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+.course-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+/* Header: Title and Icons */
+.card-header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 15px;
+}
+.course-name {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #2d3748;
+    margin: 0;
+}
+.course-code {
+    color: #a0aec0;
+    font-size: 0.9rem;
+    margin-top: 2px;
+}
+.card-actions {
+    display: flex;
+    gap: 12px;
+}
+.action-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 0.95rem;
+    color: #718096;
+    transition: color 0.2s;
+}
+.action-btn.edit { color: #555; }
+.action-btn.delete { color: #e53e3e; }
+.action-btn:hover { opacity: 0.7; }
+
+/* Description */
+.course-description {
+    color: #718096;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    margin-bottom: 20px;
+}
+/* Status Badge */
+.status-badge {
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+.status-badge.active {
+    background-color: #e6fffa;
+    color: #2c7a7b;
+}
+.status-badge.inactive {
+    background-color: #fed7d7;
+    color: #c53030;
+}
+.status-badge.archived {
+    background-color: #f7fafc;
+    color: #4a5568;
+}
+/* Meta Info */
+.course-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+.meta-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #4a5568;
+    font-size: 0.9rem;
+}
+.meta-item i {
+    width: 16px;
+    color: #a0aec0;
+}
+
+/* Enrollment Progress Bar */
+.enrollment-section {
+    margin-bottom: 20px;
+    padding-top: 15px;
+    border-top: 1px solid #edf2f7;
+}
+.enrollment-label {
+    font-size: 0.85rem;
+    color: #718096;
+    margin-bottom: 8px;
+}
+.progress-bar-container {
+    width: 100%;
+    height: 8px;
+    background: #edf2f7;
+    border-radius: 10px;
+    overflow: hidden;
+}
+.progress-fill {
+    height: 100%;
+    background: #78013f; /* Your Maroon Theme Color */
+    border-radius: 10px;
+}
+
+/* Instructor Footer */
+.card-footer-instructor {
+    margin-top: auto;
+    font-size: 0.85rem;
+    color: #4a5568;
+}
+.card-footer-instructor strong {
+    color: #2d3748;
+}
+
+/* Responsive Tweak for Pagination */
+.pagination-wrapper {
+    margin-top: 30px;
+}
+
+/* Action Buttons */
+.action-buttons {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+}
+.btn-icon {
+    width: 35px;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    color: white !important;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: 0.2s;
+}
+.btn-edit { background-color: #ffc107; }
+.btn-delete { background-color: #dc3545; }
+
+.btn-icon:hover { opacity: 0.8; transform: scale(1.05); }
+
+/* Alerts */
+.js-success-alert {
+    background: #d4edda;
+    color: #155724;
+    padding: 15px 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    border-left: 5px solid #28a745;
+    display: flex;
+    justify-content: space-between;
+}
+.pagination-wrapper {
+    margin-top: 25px;
+    display: flex;
+    justify-content: center;
+}
+
+/* --- Modal Custom Style  --- */
+.custom-modal { display: none; position: fixed; z-index: 9999; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.5); backdrop-filter: blur(8px); }
+.modal-content-box { background: #fff; margin: 2% auto; width: 95%; max-width: 650px; border-radius: 20px; box-shadow: 0 15px 40px rgba(0,0,0,0.2); animation: slideIn 0.4s ease-out; overflow-y: auto; max-height: 90vh; }
+@keyframes slideIn { from { transform: translateY(-30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+.modal-header-custom { padding: 20px 30px; border-bottom: 1px solid #f1f1f1; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; background: white; z-index: 10; }
+.header-info { display: flex; gap: 15px; align-items: center; }
+.header-icon { width: 40px; height: 40px; background: #f9e7f0; color: #78013f; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; }
+.header-info h4 { margin: 0; color: #333; font-weight: 800; font-size: 16px; }
+.header-info p { margin: 0; font-size: 12px; color: #777; }
+.close-btn { font-size: 24px; cursor: pointer; color: #ccc; }
+
+.modal-form { padding: 10px 30px 25px; }
+.section-divider { margin: 20px 0 15px; display: flex; align-items: center; color: #78013f; font-weight: 700; font-size: 14px; letter-spacing: 1px; }
+.section-divider::after { content: ""; flex: 1; height: 1px; background: #eee; margin-left: 15px; }
+
+.form-label { font-weight: 600; font-size: 13px; color: #1a1919; margin-bottom: 6px; display: block; }
+.form-row-custom { display: flex; gap: 20px; margin-bottom: 15px; }
+@media (max-width: 600px) { .form-row-custom { flex-direction: column; gap: 0; } }
+
+.form-group-custom { flex: 1; }
+.form-group-full { margin-bottom: 15px; }
+.input-group-custom { display: flex; align-items: center; background: #f8f9fa; border: 1px solid #e0e0e0; border-radius: 10px; padding: 0 15px; }
+.input-group-custom i { color: #aaa; font-size: 14px; width: 20px; }
+.input-group-custom input, .input-group-custom select, .input-group-custom textarea { border: none; background: transparent; padding: 12px; width: 100%; outline: none; font-size: 14px; }
+
+.modal-footer-custom { border-top: 1px solid #f1f1f1; padding: 20px 30px; display: flex; justify-content: end; gap: 12px; background: white; }
+.btn-modal-save { background: #78013f; color: white; border: none; padding: 10px 25px; border-radius: 10px; font-weight: 600; cursor: pointer; }
+.btn-modal-cancel { background: transparent; border: 1px solid #ddd; padding: 10px 25px; border-radius: 10px; cursor: pointer; }
+
+.action-btn.subjects {
+    color: #78013f; /* Theme color */
+    font-size: 1.1rem;
+}
+
+.action-btn.subjects:hover {
+    color: #a40256;
+}
+
+#subjectsList ul li:last-child {
+    border-bottom: none;
+}

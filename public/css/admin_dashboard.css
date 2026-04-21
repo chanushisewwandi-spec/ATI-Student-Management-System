@@ -1,0 +1,280 @@
+/* ----------------------------------------------
+   Clean Modern Dashboard UI
+---------------------------------------------- */
+
+/* Base Colors */
+:root {
+    /* Primary Color (New Theme: #78013f) */
+    --primary: #78013f;
+    --primary-light: #9a0250; /* A slightly lighter shade for hover/accents */
+    --primary-pale: #f2e6ed; /* Very light version for subtle backgrounds */
+    --primary-dark: #5c0130; /* Darker for active state */
+
+    /* Secondary/Accent Colors from the sample UI, adjusted to complement primary */
+    --accent-green: #38c172; /* Success-like green */
+    --accent-orange: #f48a00; /* Warning-like orange */
+    --accent-red: #e74a3b; /* Danger-like red */
+    --accent-blue: #3281d1; /* Info-like blue */
+
+    --text-dark: #3a3b45; /* Dark grey for main text */
+    --text-secondary: #858796; /* Lighter grey for secondary text */
+    --text-light: #cccccc; /* Very light grey */
+    --bg-light: #f8f9fc; /* Light grey for overall background */
+    --card-bg: #ffffff; /* White for card backgrounds */
+    --border-light: #e3e6f0; /* Light border color */
+}
+
+/* ----------------------------------------------
+   Stats Cards
+---------------------------------------------- */
+
+.stats-card {
+    display: flex;
+    position: relative;
+    padding-bottom: 2.2rem;   /* Space for footer */
+    align-items: center;
+    justify-content: space-between;
+    background-color: var(--card-bg);
+    padding: 1.5rem;
+    border-radius: 0.8rem;
+    box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.05); /* Lighter shadow */
+    transition: all 0.3s ease-in-out;
+    height: 150px; /* Ensure cards in a row have equal height */
+}
+
+.stats-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.1) !important;
+}
+
+.stats-card-left {
+    display: flex;
+    flex-direction: column;
+}
+
+.stats-card-title {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    margin-bottom: 0.5rem;
+}
+
+.stats-card-value {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    line-height: 1;
+}
+
+.stats-card-icon-wrapper {
+    background-color: var(--primary-pale); /* Light primary background for icons */
+    width: 60px;
+    height: 60px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0; /* Prevent icon from shrinking */
+}
+
+.stats-card-icon {
+    font-size: 2rem;
+    color: var(--primary); /* Primary color for icons */
+}
+
+/* Specific icon colors for each card to match sample UI */
+.stats-card.present .stats-card-icon-wrapper { background-color: var(--primary-pale); } /* Keeps primary light for 'Present' */
+.stats-card.present .stats-card-icon { color: var(--primary); }
+
+.stats-card.absent .stats-card-icon-wrapper { background-color: rgba(231, 74, 59, 0.1); } /* Light red */
+.stats-card.absent .stats-card-icon { color: var(--accent-red); }
+
+.stats-card.late .stats-card-icon-wrapper { background-color: rgba(244, 138, 0, 0.1); } /* Light orange */
+.stats-card.late .stats-card-icon { color: var(--accent-orange); }
+
+.stats-card.on-leave .stats-card-icon-wrapper { background-color: rgba(50, 129, 209, 0.1); } /* Light blue */
+.stats-card.on-leave .stats-card-icon { color: var(--accent-blue); }
+
+
+.stats-card .card-footer {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 0.5rem 10px;
+    text-align: center;
+    background: var(--primary-light);
+    transition: background-color 0.3s;
+    border-bottom-left-radius: 16px;
+    border-bottom-right-radius: 16px;
+    margin-top: auto;
+}
+
+.more-info-link {
+    display: block;
+    color: white;
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+.arrow-right {
+    font-weight: 800;
+    margin-left: 5px;
+}
+
+/* Small screen fixes */
+@media(max-width: 768px) {
+    .stats-card {
+        height: 150px;
+        padding: 1.2rem;
+    }
+    .stats-card-value {
+        font-size: 1.8rem;
+    }
+    .stats-card-icon {
+        font-size: 2.4rem;
+    }
+}
+
+/* Custom CSS for Responsive Admin Layout */
+
+/* 1. Global Wrapper Setup */
+#wrapper {
+    overflow-x: hidden; /* Prevents horizontal scrollbar when sidebar is hidden/collapsed */
+    display: flex;
+    min-height: calc(100vh - 65px); /* Adjust for fixed top navbar */
+    margin-top: 0;
+}
+
+/* 2. Sidebar Styling (Desktop/Large Screens) */
+.sidebar {
+    width: 250px;
+    background-color: var(--card-bg);
+    flex-shrink: 0;
+    box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.05); /* Lighter shadow */
+    border-right: 1px solid var(--border-light);
+}
+
+.sidebar-heading {
+    font-weight: bold;
+}
+
+.sidebar-nav-item .nav-link {
+    display: flex;
+    align-items: center;
+    padding: 0.75rem 1.5rem; /* Padding එක මෙතැනදී පාලනය කරන්න */
+    color: var(--text-dark);
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    border-radius: 0 50px 50px 0;
+    margin-right: 1rem;
+}
+/* Hover State */
+.sidebar-nav-item .nav-link:hover {
+    background-color: var(--primary-pale);
+    color: var(--primary);
+}
+
+/* Active State - මෙම කොටස අනිවාර්යයෙන්ම වැඩ කරනු ඇත */
+.sidebar-nav-item .nav-link.active {
+    background-color: var(--primary) !important;
+    color: var(--card-bg) !important;
+    font-weight: 600;
+    box-shadow: 0 0.25rem 0.5rem rgba(0, 0, 0, 0.15);
+}
+
+/* Icon color inside active link */
+.sidebar-nav-item .nav-link.active i {
+    color: var(--card-bg);
+}
+
+/* 3. Main Content Area Styling */
+#page-content-wrapper {
+    flex-grow: 1;
+    padding: 1.5rem 2rem;
+}
+
+/* 4. Small Screen/Mobile View (Sidebar Collapsed by Default) */
+@media (max-width: 991.98px) {
+    /* Below Bootstrap's 'lg' breakpoint */
+
+    .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 100vh;
+        margin-left: -250px;
+        z-index: 1050;
+        box-shadow: 2px 0 8px rgba(0,0,0,0.15);
+    }
+
+    #wrapper.toggled .sidebar {
+        margin-left: 0;
+    }
+
+    #page-content-wrapper {
+        width: 100%;
+
+    }
+}
+/* ----------------------------------------------
+    Recent Students & Active Classes Styling
+---------------------------------------------- */
+
+/* Avatar Circles for Recent Students */
+.avatar-circle {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+}
+
+/* Custom badge colors for payment statuses */
+.paid-status {
+    padding: 0.5em 0.75em;
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+/* Light badge backgrounds (Matching the image) */
+.bg-success-light {
+    background-color: #d1f7e0 !important; /* Lighter green */
+    color: #157347 !important;
+}
+
+.bg-warning-light {
+    background-color: #fff3cd !important; /* Lighter yellow */
+    color: #997404 !important;
+}
+
+.bg-danger-light {
+    background-color: #f8d7da !important; /* Lighter red */
+    color: #842029 !important;
+}
+
+/* Styling for Active Class Items */
+.active-class-item {
+    border-color: var(--border-light) !important;
+    transition: all 0.2s;
+}
+
+.active-class-item:hover {
+    background-color: var(--primary-pale);
+    border-color: var(--primary-pale) !important;
+}
+
+footer {
+    display: none;
+}
+
+
+
+
